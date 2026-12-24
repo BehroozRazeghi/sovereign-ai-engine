@@ -215,8 +215,8 @@ def training_method():
     x = left_title(fig, 'Training method: what each one scores, trains, ships and costs', y=1.13)
     seen = training['runs']['lora-r4']['examples_seen']
     note(fig, x, f'Same base model, same {seen} training bills in the same order, same number of bills per step. Learning rates are common defaults '
-                 '(2e-4 for adapters, 5e-5 for full fine-tuning), not tuned; one seed.\nTime and memory were measured separately on an idle machine '
-                 '(one bill of about 1,000 tokens per step; repeated timings vary by about 15%). QLoRA (4-bit base) needs a GPU and was not run. '
+                 '(2e-4 for adapters, 5e-5 for full fine-tuning), not tuned; one seed.\nTime and memory were measured separately, '
+                 'eight steps per method, one bill of about 1,000 tokens per step. QLoRA (4-bit base) needs a GPU and was not run. '
                  'Sources: results/quality.json, training.json, train_speed.json.', y=-0.1)
     save(fig, 'training_method')
 
@@ -264,7 +264,7 @@ def quantization():
     ax.set_xlim(0, max(speed) * 1.18)
     ax.set_title('Tokens per second')
     for i, ax in enumerate(axes):
-        ax.invert_yaxis()
+        ax.set_ylim(len(names) - 0.4, -0.6)                 # the same rows in every panel
         clean(ax)
         if i:
             ax.set_yticks(ys, [''] * len(names))
@@ -315,7 +315,7 @@ def kv_cache():
     result = load('kv_cache.json')
     if not result:
         return
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.7), gridspec_kw={'wspace': 0.5, 'width_ratios': [1.35, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.7), gridspec_kw={'wspace': 0.42, 'width_ratios': [1.35, 1]})
     ax = axes[0]
     for cached, color, label in ((False, GRAY, 'KV cache off: recompute everything per token'), (True, BLUE, 'KV cache on')):
         series = sorted((r['new_tokens'], r['seconds']) for r in result['within_request'] if r['kv_cache'] == cached)
@@ -338,7 +338,7 @@ def kv_cache():
     for i, r in enumerate(rows):
         ax.barh(i, r['ttft_p50_s'], 0.5, color=BLUE if r['prompt_cache'] else GRAY, zorder=3)
         ax.text(r['ttft_p50_s'] + max(x['ttft_p50_s'] for x in rows) * 0.03, i, f"{r['ttft_p50_s']:.2f} s", va='center', fontsize=9.5, color=INK)
-    ax.set_yticks(range(len(rows)), ['Prompt cache off' if not r['prompt_cache'] else f"Prompt cache on\n({r['cached_tokens']:.0f} of {r['prompt_tokens']:.0f} tokens reused)"
+    ax.set_yticks(range(len(rows)), ['Prompt cache off' if not r['prompt_cache'] else f"Prompt cache on:\n{r['cached_tokens']:.0f} of {r['prompt_tokens']:,.0f}\ntokens reused"
                                       for r in rows])
     ax.invert_yaxis()
     ax.set_xlim(0, max(r['ttft_p50_s'] for r in rows) * 1.3)

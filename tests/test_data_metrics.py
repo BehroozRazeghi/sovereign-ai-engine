@@ -88,3 +88,9 @@ def test_bootstrap():
     assert paired['difference'] == pytest.approx(0.1) and paired['ci95'][0] > 0
     with pytest.raises(ValueError):
         metrics.paired_bootstrap([1], [1, 2])
+
+
+def test_unsupported_numbers():
+    assert metrics.numbers('up to $1,500 or 2.5% in 2009.') == {'1500', '2.5', '2009'}
+    assert metrics.unsupported_numbers('A credit of $1,500.', 'a maximum credit of $1500 per person') == 0.0
+    assert metrics.unsupported_numbers('Up to $5 million.', 'a maximum credit of $1500 per person') == 1.0

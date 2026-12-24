@@ -89,6 +89,6 @@ Returns the cost per request on both sides, the capacity of one machine, `crosso
 | `SOVAI_MAX_TOKENS` | 4096 | Upper limit applied to `max_tokens` |
 | `SOVAI_OTLP_ENDPOINT` | empty | OTLP collector for traces (needs the `tracing` extra) |
 | `SOVAI_TASK` | `billsum` | Task behind `/v1/summarize` |
-| `SOVAI_DECODING` | `{"repeat_penalty": 1.1}` | Extra sampling fields for `/v1/summarize`, as JSON. For vLLM: `{"repetition_penalty": 1.1}` |
+| `SOVAI_DECODING` | DRY sampler: `{"dry_multiplier": 0.8, "dry_base": 1.75, "dry_allowed_length": 2}` | Extra sampling fields for `/v1/summarize`, as JSON. For vLLM: `{"repetition_penalty": 1.1}` |
 | `SOVAI_MACHINE_HOURLY_PRICE` | empty | Prefills the cost panel in the web UI |
 | `SOVAI_URL`, `SOVAI_KEY` | | Endpoint and key used by the `sovai` client commands |

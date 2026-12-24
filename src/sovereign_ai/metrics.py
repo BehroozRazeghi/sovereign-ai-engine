@@ -52,6 +52,19 @@ def summary_stats(candidate: str, source: str) -> dict[str, float]:
             'copied_4grams': sum(g in source_grams for g in grams) / len(grams) if grams else 0.0}
 
 
+def numbers(text: str) -> set[str]:
+    """The numbers written in digits in a text, without thousands separators."""
+    return {match.replace(',', '').rstrip('.') for match in re.findall(r'\d[\d,]*\.?\d*', text)}
+
+
+def unsupported_numbers(candidate: str, source: str) -> float:
+    """1 if the summary states a number (in digits) that does not occur in the source document, else 0.
+
+    A crude factuality signal. It misses wrong statements without numbers, and it flags harmless rewriting such
+    as "5 percent" for "five percent", so compare it with the rate for the human summaries."""
+    return float(bool(numbers(candidate) - numbers(source)))
+
+
 LABELS = ('yes', 'no', 'maybe')
 
 

@@ -1,9 +1,9 @@
 {
  "environment": {
-  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
-  "cpu_threads": 2,
-  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
-  "python": "3.13.18",
+  "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+  "cpu_threads": 8,
+  "platform": "Linux-5.15.0-179-generic-x86_64-with-glibc2.35",
+  "python": "3.11.18",
   "date": "2026-12-24"
  },
  "runs": {
@@ -22,9 +22,9 @@
    "examples_seen": 400,
    "max_source_tokens": 768,
    "max_target_tokens": 256,
-   "train_minutes": 43.561848072866695,
-   "seconds_per_example": 6.534277210930004,
-   "threads": 2,
+   "train_minutes": 21.271418535567744,
+   "seconds_per_example": 3.1907127803351614,
+   "threads": 4,
    "device": "cpu",
    "data_fingerprint": "d145f29a6a55f1b0",
    "seed": 0,
@@ -32,36 +32,36 @@
     {
      "step": 0,
      "train_loss": null,
-     "dev_loss": 2.407712464531263,
+     "dev_loss": 2.25998767465353,
      "seconds": null,
      "examples_seen": null
     },
     {
      "step": 25,
-     "train_loss": 1.911770778298378,
-     "dev_loss": 1.9215540066361427,
-     "seconds": 675.7338567320003,
+     "train_loss": 1.8105510538816452,
+     "dev_loss": 1.866272325317065,
+     "seconds": 318.96191705798265,
      "examples_seen": 100
     },
     {
      "step": 50,
-     "train_loss": 1.832895369231701,
-     "dev_loss": 1.8569791615009308,
-     "seconds": 1379.9803759060014,
+     "train_loss": 1.7674364611506461,
+     "dev_loss": 1.801827885210514,
+     "seconds": 641.8350452110171,
      "examples_seen": 200
     },
     {
      "step": 75,
-     "train_loss": 1.80157388985157,
-     "dev_loss": 1.8215906769037247,
-     "seconds": 2000.6084948780044,
+     "train_loss": 1.7497756269574165,
+     "dev_loss": 1.769005537033081,
+     "seconds": 956.372676077066,
      "examples_seen": 300
     },
     {
      "step": 100,
-     "train_loss": 1.714883841574192,
-     "dev_loss": 1.7994892274339993,
-     "seconds": 2613.7108843720016,
+     "train_loss": 1.6620735016465187,
+     "dev_loss": 1.7557395187517006,
+     "seconds": 1276.2851121340645,
      "examples_seen": 400
     }
    ]
@@ -81,9 +81,9 @@
    "examples_seen": 600,
    "max_source_tokens": 768,
    "max_target_tokens": 256,
-   "train_minutes": 87.11729767246672,
-   "seconds_per_example": 8.711729767246672,
-   "threads": 2,
+   "train_minutes": 40.63503580590089,
+   "seconds_per_example": 4.063503580590089,
+   "threads": 4,
    "device": "cpu",
    "data_fingerprint": "d145f29a6a55f1b0",
    "seed": 0,
@@ -91,50 +91,50 @@
     {
      "step": 0,
      "train_loss": null,
-     "dev_loss": 2.407712464531263,
+     "dev_loss": 2.25998767465353,
      "seconds": null,
      "examples_seen": null
     },
     {
      "step": 25,
-     "train_loss": 2.0603833055496215,
-     "dev_loss": 2.0739922846357026,
-     "seconds": 904.8948279690001,
+     "train_loss": 1.9177289414405823,
+     "dev_loss": 1.9762831305464108,
+     "seconds": 397.46777802403085,
      "examples_seen": 100
     },
     {
      "step": 50,
-     "train_loss": 1.9450792956352234,
-     "dev_loss": 1.9511363978187244,
-     "seconds": 1809.766002397,
+     "train_loss": 1.856053181886673,
+     "dev_loss": 1.8819030324618022,
+     "seconds": 840.7670436981134,
      "examples_seen": 200
     },
     {
      "step": 75,
-     "train_loss": 1.8925692909955978,
-     "dev_loss": 1.907560574511687,
-     "seconds": 2685.7776403240005,
+     "train_loss": 1.8206904357671738,
+     "dev_loss": 1.8460672746102016,
+     "seconds": 1267.8328420281177,
      "examples_seen": 300
     },
     {
      "step": 100,
-     "train_loss": 1.8070014381408692,
-     "dev_loss": 1.8853635489940643,
-     "seconds": 3543.6014878960004,
+     "train_loss": 1.7379561376571655,
+     "dev_loss": 1.8338196650147438,
+     "seconds": 1663.8510063360445,
      "examples_seen": 400
     },
     {
      "step": 125,
-     "train_loss": 1.8924605172872544,
-     "dev_loss": 1.8457112660010655,
-     "seconds": 4373.436815291002,
+     "train_loss": 1.8301911324262619,
+     "dev_loss": 1.7950184692939122,
+     "seconds": 2050.7573669430567,
      "examples_seen": 500
     },
     {
      "step": 150,
-     "train_loss": 1.7756780928373337,
-     "dev_loss": 1.823766293625037,
-     "seconds": 5227.037860348003,
+     "train_loss": 1.7167323955893516,
+     "dev_loss": 1.7759890630841255,
+     "seconds": 2438.1021483540535,
      "examples_seen": 600
     }
    ]
@@ -154,9 +154,9 @@
    "examples_seen": 400,
    "max_source_tokens": 768,
    "max_target_tokens": 256,
-   "train_minutes": 51.620656295233374,
-   "seconds_per_example": 7.743098444285006,
-   "threads": 2,
+   "train_minutes": 26.00323877366609,
+   "seconds_per_example": 3.9004858160499136,
+   "threads": 4,
    "device": "cpu",
    "data_fingerprint": "d145f29a6a55f1b0",
    "seed": 0,
@@ -164,36 +164,36 @@
     {
      "step": 0,
      "train_loss": null,
-     "dev_loss": 2.407712464531263,
+     "dev_loss": 2.25998767465353,
      "seconds": null,
      "examples_seen": null
     },
     {
      "step": 25,
-     "train_loss": 2.1324519622325897,
-     "dev_loss": 2.2140721355875335,
-     "seconds": 815.8135443779975,
+     "train_loss": 1.9774417519569396,
+     "dev_loss": 2.1026687497893968,
+     "seconds": 390.2954004050698,
      "examples_seen": 100
     },
     {
      "step": 50,
-     "train_loss": 2.0488098782300947,
-     "dev_loss": 2.038795086244742,
-     "seconds": 1590.0688118809994,
+     "train_loss": 1.9467475003004073,
+     "dev_loss": 1.9588569353024166,
+     "seconds": 784.5022564260289,
      "examples_seen": 200
     },
     {
      "step": 75,
-     "train_loss": 1.9634769225120545,
-     "dev_loss": 1.9751167794068654,
-     "seconds": 2305.211730379,
+     "train_loss": 1.8794740480184555,
+     "dev_loss": 1.9082380657394726,
+     "seconds": 1169.263099275995,
      "examples_seen": 300
     },
     {
      "step": 100,
-     "train_loss": 1.8631079608201981,
-     "dev_loss": 1.9451379552483559,
-     "seconds": 3097.2393777140023,
+     "train_loss": 1.7836327409744264,
+     "dev_loss": 1.8867737998565037,
+     "seconds": 1560.1943264199654,
      "examples_seen": 400
     }
    ]

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from common import SYSTEMS, billsum, engine, environment, server, write
 
-from sovereign_ai import data, evaluate
+from sovereign_ai import data, evaluate, metrics
 
 
 def main() -> None:
@@ -65,6 +65,10 @@ def main() -> None:
             if (key, name) in rows:
                 systems[key] = {'label': label, 'shots': shots, 'training_examples': seen,
                                 **evaluate.score('billsum', examples, rows[key, name])}
+                if shots:                               # does the model summarize the bill, or repeat the worked example?
+                    overlap = [metrics.rouge(r['output'], shot[0].target)['rougeL'] for r in rows[key, name]]
+                    systems[key]['overlap_with_example_rougeL'] = sum(overlap) / len(overlap)
+                    systems[key]['copies_of_example'] = sum(o > 0.5 for o in overlap) / len(overlap)
         result['sets'][name] = {'n': len(examples), 'systems': systems}
         pairs = {}
         for a, b in (('zero_shot', 'one_shot'), ('zero_shot', 'lora_r16'), ('one_shot', 'lora_r16'), ('lora_r16_s100', 'lora_r4'),

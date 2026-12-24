@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -44,9 +45,12 @@ def clean(text: str) -> str:
 # ------------------------------------------------------------------------------------------------ tasks
 
 # Extra sampling fields sent with every task request. Small models repeat themselves under plain greedy
-# decoding; this setting was chosen on development bills (results/decoding.json) and is used for every
-# system in the benchmarks. The field name is llama.cpp's; vLLM calls it ``repetition_penalty``.
-DEFAULT_DECODING = {'repeat_penalty': 1.1}
+# decoding; this setting (llama.cpp's DRY sampler, which penalizes repeating earlier sequences) was chosen on
+# development bills (results/decoding.json) and is used for every system in the benchmarks. vLLM has no DRY
+# sampler; use {"repetition_penalty": 1.1} there. Set SOVAI_DECODING (JSON) to override it everywhere:
+# gateway, CLI and benchmarks.
+DEFAULT_DECODING = json.loads(os.environ['SOVAI_DECODING']) if os.environ.get('SOVAI_DECODING') else \
+    {'dry_multiplier': 0.8, 'dry_base': 1.75, 'dry_allowed_length': 2}
 
 BILLSUM_SYSTEM = ('You summarize legislation. Write one paragraph that states what the bill does, whom it affects and '
                   'its main provisions. Use only what the text says.')

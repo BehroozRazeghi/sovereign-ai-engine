@@ -5,7 +5,7 @@
 
 Every run sees the same examples in the same order with the same number of examples per step, and uses a
 constant learning rate after warm-up, so the checkpoints of the long run are valid shorter runs. Finished
-runs are skipped and interrupted ones resume. Sizes are set for a two-core CPU; raise them on real hardware.
+runs are skipped and interrupted ones resume. Sizes are set for a CPU; raise them on a GPU.
 """
 from __future__ import annotations
 

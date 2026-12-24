@@ -1,19 +1,19 @@
 {
  "n": 20,
  "environment": {
-  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
-  "cpu_threads": 2,
-  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
-  "python": "3.13.18",
+  "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+  "cpu_threads": 8,
+  "platform": "Linux-5.15.0-179-generic-x86_64-with-glibc2.35",
+  "python": "3.11.18",
   "date": "2026-12-24"
  },
- "merged_gguf_mb": 270.885728,
- "base_gguf_mb": 270.885856,
+ "merged_gguf_mb": 270.885824,
+ "base_gguf_mb": 270.88592,
  "adapter_gguf_mb": 9.798176,
- "identical_outputs": 0.95,
- "rougeL_between_outputs": 0.99,
+ "identical_outputs": 1.0,
+ "rougeL_between_outputs": 1.0,
  "rougeL_vs_reference": {
-  "merged": 0.24415947399750645,
-  "adapter_at_load": 0.2447003800150859
+  "merged": 0.26741514046443454,
+  "adapter_at_load": 0.26741514046443454
  }
 }

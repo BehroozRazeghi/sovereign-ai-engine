@@ -90,3 +90,40 @@ def test_evaluate_scores_and_resumes(upstream, tmp_path):
 def test_repeated_trigrams():
     assert evaluate.repeated_trigrams('the bill funds libraries in rural areas') == 0.0
     assert evaluate.repeated_trigrams('the bill is a bill. ' * 6) > 0.7
+
+
+def test_hosted_baseline_leaves_room_for_thinking_and_reports_cut_offs(monkeypatch):
+    import sys
+    import types
+    calls = {}
+
+    class Stream:
+        text_stream = ['A short ', 'summary.']
+        stop_reason = 'end_turn'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def get_final_message(self):
+            return types.SimpleNamespace(usage=types.SimpleNamespace(input_tokens=40, output_tokens=90), stop_reason=Stream.stop_reason)
+
+    class Client:
+        def __init__(self, **options):
+            self.messages = types.SimpleNamespace(stream=lambda **kwargs: calls.update(kwargs) or Stream())
+
+    monkeypatch.setitem(sys.modules, 'anthropic', types.SimpleNamespace(Anthropic=Client))
+    from sovereign_ai.frontier import AnthropicBaseline
+    messages = [{'role': 'system', 'content': 'Summarize.'}, {'role': 'user', 'content': 'Bill text'}]
+    result = AnthropicBaseline('claude-sonnet-5-6').chat(messages, 256)
+    assert result.text == 'A short summary.' and result.prompt_tokens == 40 and result.completion_tokens == 90 and result.finish_reason == 'stop'
+    assert 'temperature' not in calls and calls['system'] == 'Summarize.' and calls['messages'] == [{'role': 'user', 'content': 'Bill text'}]
+    assert calls['max_tokens'] == 1024 + 8000 and calls['extra_body'] == {'output_config': {'effort': 'low'}}      # thinking counts toward the limit
+    Stream.stop_reason = 'max_tokens'
+    off = AnthropicBaseline('claude-haiku-5-5', effort='medium', thinking='off')
+    assert off.chat(messages).finish_reason == 'length'
+    assert calls['max_tokens'] == 1024 and calls['extra_body'] == {'output_config': {'effort': 'medium'}, 'thinking': {'type': 'disabled'}}
+    with pytest.raises(ValueError):
+        AnthropicBaseline('claude-haiku-5-5', thinking='sometimes')

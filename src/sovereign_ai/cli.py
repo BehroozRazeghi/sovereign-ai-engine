@@ -121,8 +121,12 @@ def cmd_gateway(args) -> int:
 def cmd_up(args) -> int:
     """Model server and gateway together: the one-command deployment for a single machine."""
     from .gateway import Settings
-    server = _server(args).start()
+    # Turn SIGTERM (kill, systemctl stop, docker stop) into a normal exit, so the finally block runs and the
+    # model server does not outlive the gateway. uvicorn hands the signal back to this handler after shutdown.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    server = _server(args)
     try:
+        server.start()
         settings = Settings.from_env(upstream=server.base_url, upstream_model=args.name or 'default', audit_log=args.audit_log, task=args.task)
         print(f'{args.engine} at {server.base_url}; gateway and web UI at http://{args.host}:{args.port}  (Ctrl-C to stop)')
         _run_gateway(settings, args.host, args.port)
@@ -248,7 +252,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument('--model', default='default')
         p.add_argument('--max-source-tokens', type=int, default=768)
         p.add_argument('--decoding', type=json.loads, default=None,
-                       help='extra sampling fields as JSON; default {"repeat_penalty": 1.1} (llama.cpp); for vLLM use {"repetition_penalty": 1.1}')
+                       help='extra sampling fields as JSON; default: the DRY sampler of llama.cpp; for vLLM use {"repetition_penalty": 1.1}')
 
     def engine_args(p):
         p.add_argument('model_path', help='GGUF file (llama.cpp) or model folder / Hub id (vLLM)')

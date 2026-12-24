@@ -12,7 +12,16 @@ BASE=models/smollm2-135m-instruct
 DATA=data/billsum            # folder with train.csv, test.csv, ca_test.csv; omit --data to use the Hugging Face Hub
 ```
 
-The order matters only where a later step reads an earlier result.
+`benchmarks/get_assets.py` downloads the base model and BillSum and checks them against the published
+subsets. `benchmarks/run_all.sh` then runs everything below in order:
+
+```bash
+python benchmarks/get_assets.py
+nohup bash benchmarks/run_all.sh > logs/run_all.log 2>&1 &
+```
+
+The individual steps, for running them one at a time. The order matters only where a later step reads an
+earlier result.
 
 ```bash
 # 1. Train: one LoRA run with checkpoints, plus LoRA rank 4 and full fine-tuning at an equal budget
@@ -49,9 +58,5 @@ python benchmarks/frontier_bench.py --model claude-haiku-5-5 --tokenizer $BASE -
 bash scripts/render_diagrams.sh
 ```
 
-On a two-core CPU the whole sequence takes about seven hours, most of it training. `train_runs.py --scale`
+On a 4-core desktop CPU (Core i7-7700K) the whole sequence takes about three hours, more than half of it training. `train_runs.py --scale`
 multiplies the number of steps; on a GPU, raise it and use a larger base model.
-
-`gguf_to_hf.py` is not part of the normal sequence. It rebuilds a trainable checkpoint from a GGUF file and
-exists because the published results were produced on a machine that could not reach the Hugging Face Hub
-(see "Limitations" in the README).

@@ -2,7 +2,7 @@
 // Render with: dot -Tpng evaluation.dot
 digraph evaluation {
   graph [bgcolor="white", pad=.3, nodesep=.25, ranksep=.32, fontname="DejaVu Sans", fontsize=20, fontcolor="#191919", labelloc=t, labeljust=l, newrank=true,
-         label=<<b>What is measured, and how</b><br align="left"/><font point-size="12" color="#5c5c5c">Four questions, each with its own benchmark script and result file. Solid: measured for the published results on a two-core CPU. Dashed: supported by the code, to be run on a GPU or with a hosted account.</font><br align="left"/> >];
+         label=<<b>What is measured, and how</b><br align="left"/><font point-size="12" color="#5c5c5c">Four questions, each with its own benchmark script and result file. Solid: measured for the published results on a desktop CPU. Dashed: supported by the code, to be run on a GPU or with a hosted account.</font><br align="left"/> >];
   node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor="#1b2a41", width=3.5, height=.62, fixedsize=true, penwidth=1.1];
   edge [style=invis];
 

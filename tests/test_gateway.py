@@ -18,7 +18,7 @@ def client(upstream, **overrides):
 
 def test_health_models_and_ui(upstream):
     c = client(upstream)
-    assert c.get('/health').json() == {'status': 'ok', 'upstream': 'ok', 'version': '1.0.0', 'sovereign': True}
+    assert c.get('/health').json() == {'status': 'ok', 'upstream': 'ok', 'version': '1.1.0', 'sovereign': True}
     assert c.get('/v1/models').json()['data'][0]['id'] == 'fake-model'
     page = c.get('/').text
     assert 'Sovereign AI Engine' in page
@@ -64,7 +64,7 @@ def test_summarize_builds_the_task_prompt_and_truncates(upstream):
     assert body['truncated'] is True and body['usage']['completion_tokens'] > 0 and body['model'] == 'fake-model'
     messages = upstream.handler.seen[-1]['body']['messages']
     assert messages[0]['role'] == 'system' and messages[1]['content'] == 'Bill text:\none two three four five six\n\nSummarize this bill.'
-    assert upstream.handler.seen[-1]['body']['repeat_penalty'] == 1.1 and upstream.handler.seen[-1]['body']['temperature'] == 0.0
+    assert upstream.handler.seen[-1]['body']['dry_multiplier'] == 0.8 and upstream.handler.seen[-1]['body']['temperature'] == 0.0
     assert c.post('/v1/summarize', json={'text': '  '}).status_code == 400
 
 
@@ -142,6 +142,42 @@ def test_settings_from_env(monkeypatch):
     monkeypatch.setenv('SOVAI_ALLOW_EXTERNAL', '1')
     settings = Settings.from_env(upstream_model='m', task=None)
     assert settings.api_keys == ['a', 'b'] and settings.upstream == 'http://llama:8080/v1' and not settings.sovereign
-    assert settings.upstream_model == 'm' and settings.task == 'billsum' and settings.decoding == {'repeat_penalty': 1.1}
+    assert settings.upstream_model == 'm' and settings.task == 'billsum' and settings.decoding['dry_multiplier'] == 0.8
     monkeypatch.setenv('SOVAI_DECODING', '{"repetition_penalty": 1.2}')
     assert Settings.from_env().decoding == {'repetition_penalty': 1.2}
+
+
+def test_stopping_up_also_stops_the_model_server(tmp_path):
+    """`kill` on `sovai up` must not leave the model server running."""
+    import os
+    import signal
+    import subprocess
+    import sys
+    import time
+
+    from sovereign_ai.engines import free_port
+    fake = tmp_path / 'llama-server'
+    fake.write_text(f"""#!{sys.executable}
+import os, sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+open({str(tmp_path / 'pid')!r}, 'w').write(str(os.getpid()))
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(b'{{"data": [{{"id": "default"}}]}}')
+HTTPServer(('127.0.0.1', int(sys.argv[sys.argv.index('--port') + 1])), H).serve_forever()
+""")
+    fake.chmod(0o755)
+    port = free_port()
+    up = subprocess.Popen([sys.executable, '-m', 'sovereign_ai', 'up', 'model.gguf', '--engine-port', str(free_port()), '--port', str(port)],
+                          env={**os.environ, 'LLAMA_SERVER': str(fake)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    from sovereign_ai.engines import OpenAIEngine
+    gateway, deadline = OpenAIEngine(f'http://127.0.0.1:{port}/v1', timeout=2), time.time() + 30
+    while not gateway.healthy() and time.time() < deadline:
+        time.sleep(0.1)
+    model_server = int((tmp_path / 'pid').read_text())
+    up.send_signal(signal.SIGTERM)
+    up.wait(timeout=20)
+    time.sleep(0.2)
+    with pytest.raises(ProcessLookupError):
+        os.kill(model_server, 0)

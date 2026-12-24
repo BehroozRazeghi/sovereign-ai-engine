@@ -1,33 +1,33 @@
 {
  "environment": {
-  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
-  "cpu_threads": 2,
-  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
-  "python": "3.13.18",
+  "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+  "cpu_threads": 8,
+  "platform": "Linux-5.15.0-179-generic-x86_64-with-glibc2.35",
+  "python": "3.11.18",
   "date": "2026-12-24"
  },
  "steps": 8,
  "batch_size": 1,
  "methods": {
   "lora-r4": {
-   "seconds_per_bill": 7.3598404379990825,
+   "seconds_per_bill": 3.9536430949810892,
    "tokens_per_bill": 977.0,
-   "peak_memory_mb": 4422.8125,
-   "threads": 2,
+   "peak_memory_mb": 4796.81640625,
+   "threads": 4,
    "trainable_parameters": 1221120
   },
   "lora-r16": {
-   "seconds_per_bill": 6.175735126998916,
+   "seconds_per_bill": 3.9480717529077083,
    "tokens_per_bill": 977.0,
-   "peak_memory_mb": 4490.63671875,
-   "threads": 2,
+   "peak_memory_mb": 4978.3984375,
+   "threads": 4,
    "trainable_parameters": 4884480
   },
   "full": {
-   "seconds_per_bill": 5.759373914002936,
+   "seconds_per_bill": 3.464657255099155,
    "tokens_per_bill": 977.0,
-   "peak_memory_mb": 4630.52734375,
-   "threads": 2,
+   "peak_memory_mb": 4365.4375,
+   "threads": 4,
    "trainable_parameters": 134515008
   }
  }

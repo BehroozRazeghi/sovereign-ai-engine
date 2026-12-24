@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sovereign-ai-engine"
-version = "1.0.0"
+version = "1.1.0"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 description = "Fine-tune, quantize, serve and benchmark open-weight language models on your own hardware, with a cost model against hosted APIs."

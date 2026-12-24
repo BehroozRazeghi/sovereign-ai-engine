@@ -69,7 +69,8 @@ def per_item(task_name: str, examples: list, rows: list[dict]) -> list[dict]:
         else:
             scores = metrics.rouge(row['output'], example.target)
             out.append({'id': example.id, **scores, **metrics.summary_stats(row['output'], example.source),
-                        'repeated_3grams': repeated_trigrams(row['output']), 'reference_words': float(len(metrics.tokens(example.target))),
+                        'repeated_3grams': repeated_trigrams(row['output']), 'unsupported_numbers': metrics.unsupported_numbers(row['output'], example.source),
+                        'reference_unsupported_numbers': metrics.unsupported_numbers(example.target, example.source), 'reference_words': float(len(metrics.tokens(example.target))),
                         'cut_off': float(row.get('finish_reason') == 'length')})
     return out
 
@@ -86,7 +87,8 @@ def score(task_name: str, examples: list, rows: list[dict], seed: int = 0) -> di
             values = [i[name] for i in items]
             summary[name] = sum(values) / len(values)
             summary[name + '_ci'] = list(metrics.bootstrap_ci(values, seed=seed))
-        for name in ('words', 'reference_words', 'compression', 'copied_4grams', 'repeated_3grams', 'cut_off'):
+        for name in ('words', 'reference_words', 'compression', 'copied_4grams', 'repeated_3grams', 'cut_off', 'unsupported_numbers',
+                     'reference_unsupported_numbers'):
             summary[name] = sum(i[name] for i in items) / len(items)
     summary['prompt_tokens_mean'] = sum(r['prompt_tokens'] for r in rows) / len(rows)
     summary['completion_tokens_mean'] = sum(r['completion_tokens'] for r in rows) / len(rows)
