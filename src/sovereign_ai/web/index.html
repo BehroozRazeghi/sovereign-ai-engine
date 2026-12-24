@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign AI Engine</title>
+<style>
+  /* No external fonts, scripts or images: this page makes requests to its own origin only. */
+  :root {
+    --page: #eef1f4; --sheet: #ffffff; --ink: #14213d; --ink-2: #4a5670; --rule: #d5dbe3; --gutter: #8a94a8;
+    --local: #257de0; --hosted: #f47230; --ok: #1a7f5a; --bad: #b3261e;
+    --doc: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--ui); }
+  header { display: flex; align-items: baseline; gap: 24px; padding: 18px 28px 14px; border-bottom: 2px solid var(--ink); background: var(--sheet); flex-wrap: wrap; }
+  h1 { font: 600 21px/1.2 var(--doc); margin: 0; letter-spacing: -0.01em; }
+  #status { margin-left: auto; display: flex; gap: 18px; color: var(--ink-2); font-size: 13.5px; flex-wrap: wrap; }
+  #status b { color: var(--ink); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gutter); margin-right: 6px; }
+  .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
+  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; max-width: 1320px; margin: 0 auto; padding: 24px 28px 8px; }
+  section { background: var(--sheet); border: 1px solid var(--rule); }
+  #source { border-right: 0; }
+  h2 { font: 600 14px/1 var(--ui); margin: 0; padding: 13px 18px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+  h2 span { font-weight: 400; color: var(--ink-2); }
+  /* The bill is set like printed legislation: numbered lines in a ruled margin. */
+  .bill { display: grid; grid-template-columns: 46px 1fr; height: 430px; overflow: auto; }
+  .bill pre { margin: 0; padding: 14px 8px 14px 0; text-align: right; color: var(--gutter); font: 12px/22px var(--ui); font-variant-numeric: tabular-nums; border-right: 1px solid #e6b8b4; user-select: none; }
+  .bill textarea { border: 0; outline: 0; resize: none; padding: 14px 18px; font: 15px/22px var(--doc); color: var(--ink); width: 100%; min-height: 100%; overflow: hidden; background: transparent; white-space: pre-wrap; }
+  .bar { display: flex; gap: 12px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+  button { font: 600 14px var(--ui); padding: 9px 18px; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 3px; cursor: pointer; }
+  button.quiet { background: transparent; color: var(--ink); font-weight: 500; border-color: var(--rule); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--local); outline-offset: 2px; }
+  .hint { color: var(--ink-2); font-size: 13px; }
+  #summary { padding: 16px 20px; font: 16px/1.62 var(--doc); min-height: 228px; white-space: pre-wrap; }
+  #summary.empty { color: var(--ink-2); font: 14px/1.5 var(--ui); }
+  #summary.error { color: var(--bad); font: 14px/1.5 var(--ui); }
+  dl.meter { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--rule); }
+  dl.meter div { padding: 12px 16px; border-right: 1px solid var(--rule); }
+  dl.meter div:last-child { border-right: 0; }
+  dt { font-size: 12.5px; color: var(--ink-2); }
+  dd { margin: 2px 0 0; font: 600 20px/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+  dd small { font-size: 12.5px; font-weight: 400; color: var(--ink-2); margin-left: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  td, th { padding: 7px 18px; text-align: right; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  td:first-child, th:first-child { text-align: left; }
+  th { font-weight: 500; color: var(--ink-2); }
+  #cost { grid-column: 1 / -1; margin-top: 24px; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+  #cost h2 { grid-column: 1 / -1; }
+  form { padding: 14px 18px 18px; border-right: 1px solid var(--rule); display: grid; gap: 11px; align-content: start; }
+  label { display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
+  input, select { font: 15px var(--ui); padding: 7px 9px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); background: #fff; width: 100%; font-variant-numeric: tabular-nums; }
+  #plot { padding: 14px 18px 10px; position: relative; }
+  #verdict { font: 16px/1.45 var(--doc); margin: 0 0 6px; max-width: 70ch; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font: 12px var(--ui); fill: var(--ink-2); }
+  #tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px; padding: 6px 9px; border-radius: 3px; display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  footer { max-width: 1320px; margin: 0 auto; padding: 14px 28px 30px; color: var(--ink-2); font-size: 13px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 16px; } #source { border-right: 1px solid var(--rule); border-bottom: 0; } #cost { grid-template-columns: 1fr; } form { border-right: 0; border-bottom: 1px solid var(--rule); } dl.meter { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sovereign AI Engine</h1>
+  <div id="status"><span><i class="dot" id="dot"></i><span id="up">checking the model server</span></span><span>Model <b id="model">-</b></span><span>Requests served <b id="count">0</b></span><span>Latency P95 <b id="p95">-</b></span></div>
+</header>
+<main>
+  <section id="source">
+    <h2>Bill text <span id="size"></span></h2>
+    <div class="bill"><pre id="lines">1</pre><textarea id="text" spellcheck="false" aria-label="Bill text" placeholder="Paste the text of a bill here."></textarea></div>
+    <div class="bar"><button id="go">Summarize</button><button class="quiet" id="sample">Load the example bill</button><span class="hint" id="note"></span></div>
+  </section>
+  <section id="result">
+    <h2>Summary <span id="where"></span></h2>
+    <div id="summary" class="empty" aria-live="polite">The summary is generated by the model running on this server. The text you paste is sent to this server only.</div>
+    <dl class="meter">
+      <div><dt>First token after</dt><dd id="m-ttft">-</dd></div>
+      <div><dt>Generation speed</dt><dd id="m-speed">-</dd></div>
+      <div><dt>Prompt tokens</dt><dd id="m-in">-</dd></div>
+      <div><dt>Generated tokens</dt><dd id="m-out">-</dd></div>
+    </dl>
+    <table id="prices" aria-label="What the same request costs on a hosted API"><thead><tr><th>Same tokens on a hosted API, list price</th><th>Per request</th><th>Per million requests</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section id="cost">
+    <h2>When does running it yourself cost less? <span>Monthly cost of this workload on your machine and on a hosted API</span></h2>
+    <form id="inputs">
+      <label>Compare with<select name="api_model"></select></label>
+      <label>Machine cost, USD per hour<input name="hourly_price" type="number" step="0.01" min="0" value="1.00"></label>
+      <label>Sustained requests per second per machine<input name="requests_per_second" type="number" step="0.01" min="0.001" value="5"></label>
+      <label>Share of the month the machine has work<input name="utilisation" type="number" step="0.05" min="0.01" max="1" value="0.5"></label>
+      <label>Fixed monthly overhead, USD<input name="fixed_monthly" type="number" step="50" min="0" value="0"></label>
+      <label>Prompt tokens per request<input name="input_tokens" type="number" min="1" value="900"></label>
+      <label>Generated tokens per request<input name="output_tokens" type="number" min="1" value="180"></label>
+      <span class="hint">Take requests per second from <code>sovai loadtest</code> on your hardware.</span>
+    </form>
+    <div id="plot"><p id="verdict"></p><svg id="chart" viewBox="0 0 760 330" role="img" aria-label="Monthly cost against request volume"></svg><div id="tip"></div></div>
+  </section>
+</main>
+<footer>Prices are list prices recorded in the package on the date shown in the documentation. Check the provider's current price list before deciding.</footer>
+<script>
+const $ = id => document.getElementById(id);
+let key = null, prices = {}, last = null;
+const SAMPLE = `SECTION 1. SHORT TITLE.
+
+This Act may be cited as the "Rural Library Broadband Access Act".
+
+SEC. 2. FINDINGS.
+
+Congress finds the following:
+(1) Public libraries in rural areas are often the only source of free internet access in their communities.
+(2) Many rural libraries have connections slower than 25 megabits per second, which limits their use for job applications, telehealth and coursework.
+(3) Upgrading these connections requires capital that small library systems do not have.
+
+SEC. 3. GRANT PROGRAM.
+
+(a) In General.--The Director of the Institute of Museum and Library Services shall establish a program to award grants to eligible libraries for the purpose of upgrading broadband connections and purchasing related equipment.
+(b) Eligible Library.--In this section, the term "eligible library" means a public library that serves a community with a population of fewer than 20,000 individuals.
+(c) Use of Funds.--A grant under this section may be used for installation of fiber or fixed wireless service, for networking equipment, and for training of library staff.
+(d) Maximum Amount.--A grant under this section may not exceed $250,000 for any single library.
+(e) Matching Requirement.--The recipient of a grant shall provide non-Federal matching funds equal to 10 percent of the grant amount, which the Director may waive in cases of hardship.
+
+SEC. 4. REPORT.
+
+Not later than 2 years after the date of enactment of this Act, the Director shall submit to Congress a report on the number of libraries served and the connection speeds achieved.
+
+SEC. 5. AUTHORIZATION OF APPROPRIATIONS.
+
+There is authorized to be appropriated to carry out this Act $40,000,000 for each of fiscal years 2027 through 2031.`;
+
+async function api(path, body) {
+  const headers = {'Content-Type': 'application/json'};
+  if (key) headers.Authorization = 'Bearer ' + key;
+  let response = await fetch(path, body ? {method: 'POST', headers, body: JSON.stringify(body)} : {headers});
+  if (response.status === 401) {
+    key = prompt('This gateway needs an API key. It is kept in memory for this tab only.');
+    if (!key) throw new Error('An API key is required.');
+    return api(path, body);
+  }
+  return response;
+}
+const money = (v, digits) => '$' + v.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+const compact = v => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+
+function gutter() {
+  const text = $('text'), n = Math.max(1, text.value.split('\n').length);
+  text.style.height = 'auto'; text.style.height = text.scrollHeight + 'px';
+  // one number per rendered line of each paragraph would need layout measurement; number the source lines instead
+  const out = []; const lineHeight = 22;
+  const probe = document.createElement('div');
+  probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre-wrap;font:15px/22px ${getComputedStyle(text).fontFamily};width:${text.clientWidth - 36}px`;
+  document.body.appendChild(probe);
+  text.value.split('\n').forEach((line, i) => { probe.textContent = line || ' '; out.push(String(i + 1) + '\n'.repeat(Math.max(1, Math.round(probe.offsetHeight / lineHeight)))); });
+  probe.remove();
+  $('lines').textContent = out.join('');
+  const words = text.value.trim() ? text.value.trim().split(/\s+/).length : 0;
+  $('size').textContent = words ? words.toLocaleString('en-US') + ' words' : '';
+}
+
+async function refresh() {
+  try {
+    const health = await (await fetch('/health')).json();
+    $('dot').className = 'dot ' + (health.upstream === 'ok' ? 'ok' : 'bad');
+    $('up').textContent = health.upstream === 'ok' ? (health.sovereign ? 'Model server on this network' : 'Model server reachable (external upstreams allowed)') : 'Model server not reachable';
+    const stats = await (await api('/v1/stats')).json();
+    $('model').textContent = stats.model; $('count').textContent = stats.requests.toLocaleString('en-US');
+    $('p95').textContent = stats.window ? stats.latency_s.p95.toFixed(1) + ' s' : '-';
+    if (!Object.keys(prices).length) {
+      prices = stats.api_prices;
+      $('inputs').api_model.innerHTML = Object.keys(prices).map(m => `<option>${m}</option>`).join('');
+      $('inputs').api_model.value = 'claude-sonnet-5-6';
+      if (stats.machine_hourly_price) $('inputs').hourly_price.value = stats.machine_hourly_price;
+      plot();
+    }
+  } catch (e) { $('dot').className = 'dot bad'; $('up').textContent = 'Gateway not reachable'; }
+}
+
+function priceTable(input, output) {
+  $('prices').tBodies[0].innerHTML = Object.entries(prices).map(([model, [pin, pout]]) => {
+    const each = (input * pin + output * pout) / 1e6;
+    return `<tr><td>${model}</td><td>${money(each, 5)}</td><td>${money(each * 1e6, 0)}</td></tr>`;
+  }).join('');
+}
+
+async function summarize() {
+  const text = $('text').value.trim();
+  if (!text) { $('note').textContent = 'Paste a bill first.'; return; }
+  $('go').disabled = true; $('note').textContent = '';
+  const box = $('summary'); box.className = ''; box.textContent = '';
+  ['m-ttft', 'm-speed', 'm-in', 'm-out'].forEach(id => $(id).textContent = '-');
+  const started = performance.now(); let first = null, pieces = 0, usage = null;
+  try {
+    const response = await api('/v1/summarize', {text, stream: true});
+    if (!response.ok) throw new Error((await response.json()).detail || 'The request failed (HTTP ' + response.status + ').');
+    const reader = response.body.getReader(), decoder = new TextDecoder(); let buffer = '';
+    for (;;) {
+      const {done, value} = await reader.read(); if (done) break;
+      buffer += decoder.decode(value, {stream: true});
+      const events = buffer.split('\n\n'); buffer = events.pop();
+      for (const event of events) {
+        const payload = event.replace(/^data: /, ''); if (payload === '[DONE]' || !payload) continue;
+        const data = JSON.parse(payload);
+        if (data.error) throw new Error(data.error.message);
+        const piece = data.choices && data.choices[0] && data.choices[0].delta && data.choices[0].delta.content;
+        if (piece) { if (first === null) { first = performance.now(); $('m-ttft').innerHTML = ((first - started) / 1000).toFixed(2) + '<small>s</small>'; } pieces++; box.textContent += piece; }
+        if (data.usage) usage = data.usage;
+      }
+    }
+    const end = performance.now(), output = usage ? usage.completion_tokens : pieces, input = usage ? usage.prompt_tokens : 0;
+    if (first !== null && output > 1) $('m-speed').innerHTML = ((output - 1) / ((end - first) / 1000)).toFixed(0) + '<small>tokens/s</small>';
+    $('m-in').textContent = input.toLocaleString('en-US'); $('m-out').textContent = output.toLocaleString('en-US');
+    $('where').textContent = 'in ' + ((end - started) / 1000).toFixed(1) + ' s';
+    if (input) { priceTable(input, output); $('inputs').input_tokens.value = input; $('inputs').output_tokens.value = output; plot(); }
+    if (!box.textContent.trim()) { box.className = 'empty'; box.textContent = 'The model returned an empty answer.'; }
+  } catch (e) { box.className = 'error'; box.textContent = e.message; }
+  $('go').disabled = false; refresh();
+}
+
+async function plot() {
+  const form = $('inputs'), body = {};
+  for (const el of form.elements) if (el.name) body[el.name] = el.type === 'number' ? Number(el.value) : el.value;
+  let result;
+  try { const response = await api('/v1/cost', body); if (!response.ok) return; result = await response.json(); } catch (e) { return; }
+  last = result;
+  const cross = result.crossover_requests_per_month, per = result.api_cost_per_request, full = result.self_hosted_cost_per_request_at_capacity;
+  $('verdict').textContent = cross
+    ? `Above about ${Math.round(cross).toLocaleString('en-US')} requests a month (${Math.round(cross / 30.4).toLocaleString('en-US')} a day), your machine costs less than ${body.api_model}. Below that, the API is cheaper because the machine sits idle.`
+    : `At these numbers the API is cheaper at every volume: it costs ${money(per, 5)} per request and a full machine costs ${money(full, 5)}.`;
+  const W = 760, H = 330, L = 64, R = 150, T = 14, B = 44, curve = result.curve;
+  const nice = (max, n) => { const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * mag; };
+  const xmax = curve[curve.length - 1].requests, peak = Math.max(...curve.map(p => Math.max(p.api, p.self_hosted))) || 1;
+  const ystep = nice(peak, 4), ymax = Math.ceil(peak / ystep) * ystep, xstep = nice(xmax, 5);
+  const x = v => L + (W - L - R) * v / xmax, y = v => H - B - (H - B - T) * v / ymax;
+  let svg = '';
+  for (let v = 0; v <= ymax + 1e-9; v += ystep) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e6e6"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${money(v, ystep < 1 ? 2 : 0)}</text>`;
+  for (let v = 0; v <= xmax + 1e-9; v += xstep) svg += `<text x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${compact(v)}</text>`;
+  svg += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Requests per month</text>`;
+  const stairs = curve.map((p, i) => (i ? `H${x(p.requests)}` : `M${x(p.requests)},${y(p.self_hosted)}`) + (i && p.self_hosted !== curve[i - 1].self_hosted ? `V${y(p.self_hosted)}` : '')).join('');
+  svg += `<path d="${stairs}" fill="none" stroke="#257de0" stroke-width="2"/><path d="M${x(0)},${y(0)}L${x(xmax)},${y(curve[curve.length - 1].api)}" fill="none" stroke="#f47230" stroke-width="2"/>`;
+  const endSelf = y(curve[curve.length - 1].self_hosted), endApi = y(curve[curve.length - 1].api), gap = Math.abs(endSelf - endApi) < 16 ? (endSelf < endApi ? -8 : 8) : 0;
+  svg += `<text x="${W - R + 8}" y="${endSelf + 4 + gap}" style="fill:#14213d;font-weight:600">Your machine</text><text x="${W - R + 8}" y="${endApi + 4 - gap}" style="fill:#14213d;font-weight:600">Hosted API</text>`;
+  if (cross && cross <= xmax) svg += `<line x1="${x(cross)}" x2="${x(cross)}" y1="${T}" y2="${H - B}" stroke="#14213d" stroke-dasharray="3 4"/><circle cx="${x(cross)}" cy="${y(cross * per)}" r="4.5" fill="#14213d" stroke="#fff" stroke-width="2"/><text x="${x(cross) + 7}" y="${T + 10}" style="fill:#14213d">crossover</text>`;
+  svg += `<line id="hair" y1="${T}" y2="${H - B}" stroke="#8a94a8" style="display:none"/><rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - B - T}" fill="transparent"/>`;
+  $('chart').innerHTML = svg;
+  const hit = $('hit'), tip = $('tip'), hair = $('hair');
+  hit.onmousemove = event => {
+    const box = $('chart').getBoundingClientRect(), px = (event.clientX - box.left) * W / box.width;
+    const volume = Math.max(0, Math.min(xmax, (px - L) / (W - L - R) * xmax)), point = curve.reduce((a, b) => Math.abs(b.requests - volume) < Math.abs(a.requests - volume) ? b : a);
+    hair.setAttribute('x1', x(point.requests)); hair.setAttribute('x2', x(point.requests)); hair.style.display = '';
+    tip.style.display = 'block'; tip.style.left = Math.min(event.clientX - box.left + 28, box.width - 250) + 'px'; tip.style.top = (event.clientY - box.top + 40) + 'px';
+    tip.textContent = `${Math.round(point.requests).toLocaleString('en-US')} requests: your machine ${money(point.self_hosted, 0)} (${point.machines} machine${point.machines > 1 ? 's' : ''}), hosted API ${money(point.api, 0)}`;
+  };
+  hit.onmouseleave = () => { tip.style.display = 'none'; hair.style.display = 'none'; };
+}
+
+$('text').addEventListener('input', gutter);
+$('go').addEventListener('click', summarize);
+$('sample').addEventListener('click', () => { $('text').value = SAMPLE; gutter(); });
+$('inputs').addEventListener('input', plot);
+window.addEventListener('resize', gutter);
+gutter(); refresh(); setInterval(refresh, 15000);
+if (location.hash === '#demo') { $('text').value = SAMPLE; gutter(); summarize(); }   // open /#demo to run the example bill
+</script>
+</body>
+</html>

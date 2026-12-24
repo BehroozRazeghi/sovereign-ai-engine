@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+*.whl
+*.tar.gz
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datasets (BillSum, PubMedQA): download them, do not commit them
+data/
+*.csv
+*.jsonl
+*.parquet
+*.zip
+
+# Training runs, checkpoints and per-document model outputs
+runs/
+logs/
+*.pt
+wandb/
+
+# Model weights and exported files
+models/
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+
+# Request logs
+audit/
+*.log
+
+# Third-party checkouts
+llama.cpp/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store

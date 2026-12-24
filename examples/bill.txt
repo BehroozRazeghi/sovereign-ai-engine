@@ -1,0 +1,26 @@
+SECTION 1. SHORT TITLE.
+
+This Act may be cited as the "Rural Library Broadband Access Act".
+
+SEC. 2. FINDINGS.
+
+Congress finds the following:
+(1) Public libraries in rural areas are often the only source of free internet access in their communities.
+(2) Many rural libraries have connections slower than 25 megabits per second, which limits their use for job applications, telehealth and coursework.
+(3) Upgrading these connections requires capital that small library systems do not have.
+
+SEC. 3. GRANT PROGRAM.
+
+(a) In General.--The Director of the Institute of Museum and Library Services shall establish a program to award grants to eligible libraries for the purpose of upgrading broadband connections and purchasing related equipment.
+(b) Eligible Library.--In this section, the term "eligible library" means a public library that serves a community with a population of fewer than 20,000 individuals.
+(c) Use of Funds.--A grant under this section may be used for installation of fiber or fixed wireless service, for networking equipment, and for training of library staff.
+(d) Maximum Amount.--A grant under this section may not exceed $250,000 for any single library.
+(e) Matching Requirement.--The recipient of a grant shall provide non-Federal matching funds equal to 10 percent of the grant amount, which the Director may waive in cases of hardship.
+
+SEC. 4. REPORT.
+
+Not later than 2 years after the date of enactment of this Act, the Director shall submit to Congress a report on the number of libraries served and the connection speeds achieved.
+
+SEC. 5. AUTHORIZATION OF APPROPRIATIONS.
+
+There is authorized to be appropriated to carry out this Act $40,000,000 for each of fiscal years 2027 through 2031.

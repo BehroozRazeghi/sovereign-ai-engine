@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# Two ways to run the stack on one machine. Put the exported model files in ./models first (see README).
+#
+#   CPU, llama.cpp:   docker compose --profile cpu up
+#   GPU, vLLM:        docker compose --profile gpu up
+#
+# The model server is attached only to an internal network: it has no route to the internet and is not
+# published on the host. The gateway is the only door, on 127.0.0.1:8000. Set SOVAI_API_KEYS before exposing
+# it beyond this machine.
+name: sovereign-ai
+
+networks:
+  inference:
+    internal: true            # no outbound traffic from the model server
+  edge: {}
+
+x-gateway: &gateway
+  build: .
+  volumes:
+    - audit:/audit
+  networks: [inference, edge]
+  ports:
+    - "127.0.0.1:8000:8000"
+  restart: unless-stopped
+
+services:
+  llama:
+    profiles: [cpu]
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-m", "/models/${SOVAI_GGUF:-model-q4_k_m.gguf}", "--host", "0.0.0.0", "--port", "8080", "-np", "${SOVAI_SLOTS:-4}",
+              "-c", "8192", "-cb", "--no-webui", "--metrics", "-a", "default"]
+    volumes:
+      - ./models:/models:ro
+    networks: [inference]
+    restart: unless-stopped
+
+  gateway-cpu:
+    <<: *gateway
+    profiles: [cpu]
+    environment:
+      SOVAI_UPSTREAM: http://llama:8080/v1
+      SOVAI_API_KEYS: ${SOVAI_API_KEYS:-}
+      SOVAI_AUDIT_LOG: /audit/requests.jsonl
+      SOVAI_MACHINE_HOURLY_PRICE: ${SOVAI_MACHINE_HOURLY_PRICE:-}
+    depends_on: [llama]
+
+  vllm:
+    profiles: [gpu]
+    image: vllm/vllm-openai:latest
+    command: ["--model", "/models/${SOVAI_MODEL_DIR:-merged}", "--served-model-name", "default", "--host", "0.0.0.0", "--port", "8000",
+              "--max-model-len", "4096"]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_NO_USAGE_STATS: "1"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - ./models:/models:ro
+    networks: [inference]
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  gateway-gpu:
+    <<: *gateway
+    profiles: [gpu]
+    environment:
+      SOVAI_UPSTREAM: http://vllm:8000/v1
+      SOVAI_DECODING: '{"repetition_penalty": 1.1}'
+      SOVAI_API_KEYS: ${SOVAI_API_KEYS:-}
+      SOVAI_AUDIT_LOG: /audit/requests.jsonl
+      SOVAI_MACHINE_HOURLY_PRICE: ${SOVAI_MACHINE_HOURLY_PRICE:-}
+    depends_on: [vllm]
+
+volumes:
+  audit: {}

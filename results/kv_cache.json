@@ -1,0 +1,61 @@
+{
+ "environment": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cpu_threads": 2,
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "date": "2026-12-24"
+ },
+ "within_request": [
+  {
+   "new_tokens": 16,
+   "kv_cache": true,
+   "seconds": 2.3457043129983504,
+   "prompt_tokens": 823.0
+  },
+  {
+   "new_tokens": 16,
+   "kv_cache": false,
+   "seconds": 28.917775131500093,
+   "prompt_tokens": 823.0
+  },
+  {
+   "new_tokens": 32,
+   "kv_cache": true,
+   "seconds": 3.851712537498315,
+   "prompt_tokens": 823.0
+  },
+  {
+   "new_tokens": 32,
+   "kv_cache": false,
+   "seconds": 59.67568299550112,
+   "prompt_tokens": 823.0
+  },
+  {
+   "new_tokens": 64,
+   "kv_cache": true,
+   "seconds": 5.062087962998703,
+   "prompt_tokens": 823.0
+  },
+  {
+   "new_tokens": 64,
+   "kv_cache": false,
+   "seconds": 107.66232013199988,
+   "prompt_tokens": 823.0
+  }
+ ],
+ "across_requests": [
+  {
+   "prompt_cache": false,
+   "ttft_p50_s": 3.6069522729994787,
+   "prompt_tokens": 1119.857142857143,
+   "cached_tokens": 0.0
+  },
+  {
+   "prompt_cache": true,
+   "ttft_p50_s": 1.6668040779986768,
+   "prompt_tokens": 1119.857142857143,
+   "cached_tokens": 743.0
+  }
+ ]
+}

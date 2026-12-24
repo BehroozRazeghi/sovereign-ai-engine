@@ -1,0 +1,97 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[api,test]'
+      - name: Gateway, engines, load generator, cost model (training tests are skipped without PyTorch)
+        run: python -m pytest -q
+      - name: Cost model from the README
+        run: sovai cost --rps 5 --hourly 1.00 | grep -q "crossover"
+  core-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . pytest
+      - name: Core install has no third-party dependency; gateway and training tests are skipped
+        run: python -m pytest -q
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install '.[train,api,test]'
+      - name: LoRA and full fine-tuning on a tiny model built in the test, adapter merge
+        run: python -m pytest -q
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LLAMA_CPP_COMMIT: d5805a310531ead22814f7be4c148252bb0bcb4b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        id: llama
+        with:
+          path: llama.cpp/build/bin
+          key: llama-server-${{ env.LLAMA_CPP_COMMIT }}
+      - name: Build llama.cpp server
+        if: steps.llama.outputs.cache-hit != 'true'
+        run: |
+          git clone https://github.com/ggml-org/llama.cpp && git -C llama.cpp checkout "$LLAMA_CPP_COMMIT"
+          cmake -S llama.cpp -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DBUILD_SHARED_LIBS=OFF
+          cmake --build llama.cpp/build -j 4 --target llama-server
+      - name: Get a small open-weight model (SmolLM2-135M-Instruct, 4-bit GGUF, shipped in a PyPI wheel)
+        run: |
+          python -m pip download --no-deps -d /tmp/whl llm-smollm2==0.1.2
+          python -c "import glob, zipfile; z = zipfile.ZipFile(glob.glob('/tmp/whl/*.whl')[0]); name = [n for n in z.namelist() if n.endswith('.gguf')][0]; open('/tmp/model.gguf', 'wb').write(z.read(name))"
+      - run: python -m pip install '.[api]'
+      - name: Start the model server and the gateway, summarize the example bill, run a load test and the checks
+        env:
+          LLAMA_SERVER: llama.cpp/build/bin/llama-server
+          SOVAI_API_KEYS: ci-key
+          SOVAI_KEY: ci-key
+        run: |
+          sovai up /tmp/model.gguf --parallel 2 --ctx 2048 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/health && break || sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/v1/summarize -d '{"text":"x"}')" = 401
+          sovai summarize examples/bill.txt | tee /tmp/summary.txt
+          test -s /tmp/summary.txt
+          sovai doctor
+          curl -sf -H "Authorization: Bearer ci-key" http://127.0.0.1:8000/metrics | grep -q 'sovai_requests_total{route="/v1/chat/completions",status="200"}'
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sovereign-ai-gateway .
+      - name: The gateway starts, serves the UI, and reports that no model server is attached
+        run: |
+          docker run -d --name ci -p 8000:8000 sovereign-ai-gateway
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/ > /dev/null && break || sleep 1; done
+          curl -s http://127.0.0.1:8000/health | grep -q '"upstream":"unreachable"'
+          (docker run --rm -e SOVAI_UPSTREAM=https://93.184.216.34/v1 sovereign-ai-gateway 2>&1 || true) | grep -q "Sovereign mode"
+          docker rm -f ci
+      - run: docker compose --profile cpu config -q && docker compose --profile gpu config -q

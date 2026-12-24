@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sovereign-ai-engine"
+version = "1.0.0"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+description = "Fine-tune, quantize, serve and benchmark open-weight language models on your own hardware, with a cost model against hosted APIs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "transformers>=4.46", "peft>=0.13", "safetensors>=0.4", "sentencepiece>=0.2", "protobuf>=4"]
+qlora = ["bitsandbytes>=0.43", "accelerate>=0.34"]
+export = ["gguf>=0.10"]
+data = ["datasets>=2.19"]
+api = ["fastapi>=0.110,<1", "uvicorn[standard]>=0.27,<1", "pydantic>=2.6,<3"]
+frontier = ["anthropic>=0.40", "openai>=1.40"]
+tracing = ["opentelemetry-sdk>=1.25", "opentelemetry-exporter-otlp-proto-http>=1.25"]
+figures = ["matplotlib>=3.8,<4"]
+test = ["pytest>=8", "httpx>=0.27,<1"]
+all = ["sovereign-ai-engine[train,export,data,api,frontier]"]
+
+[project.scripts]
+sovai = "sovereign_ai.cli:main"
+
+[tool.setuptools.package-data]
+sovereign_ai = ["web/*.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

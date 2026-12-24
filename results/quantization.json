@@ -1,0 +1,203 @@
+{
+ "model": "lora-r16-f16.gguf",
+ "n": 60,
+ "environment": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cpu_threads": 2,
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "date": "2026-12-24"
+ },
+ "levels": {
+  "F16": {
+   "file_mb": 270.885792,
+   "bits_per_weight": 16.11036841331489,
+   "rss_mb": 632.40625,
+   "rouge1": 0.33759846509202446,
+   "rouge2": 0.1905476207767594,
+   "rougeL": 0.2653041763988597,
+   "rougeL_ci": [
+    0.2346273875974035,
+    0.29627531416744435
+   ],
+   "words": 52.95,
+   "repeated_3grams": 0.04546827664373536,
+   "agreement_with_f16_rougeL": 1.0,
+   "identical_to_f16": 1.0,
+   "generation_tokens_per_second": 29.325761575456774,
+   "prompt_tokens_per_second": 300.9577543468556,
+   "latency_p50_s": 4.695968767499835,
+   "paired_vs_f16": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 60
+   }
+  },
+  "Q8_0": {
+   "file_mb": 144.815776,
+   "bits_per_weight": 8.612616727495567,
+   "rss_mb": 512.03125,
+   "rouge1": 0.3323962163001399,
+   "rouge2": 0.18840445579963824,
+   "rougeL": 0.2671929434410369,
+   "rougeL_ci": [
+    0.23446510970054246,
+    0.299600879912626
+   ],
+   "words": 54.43333333333333,
+   "repeated_3grams": 0.03960687102994887,
+   "agreement_with_f16_rougeL": 0.724174774558293,
+   "identical_to_f16": 0.23333333333333334,
+   "generation_tokens_per_second": 33.4548962911734,
+   "prompt_tokens_per_second": 259.2352913102941,
+   "latency_p50_s": 5.060713969500284,
+   "paired_vs_f16": {
+    "difference": 0.0018887670421771968,
+    "ci95": [
+     -0.012481276234596628,
+     0.017400071025881703
+    ],
+    "n": 60
+   }
+  },
+  "Q6_K": {
+   "file_mb": 138.387616,
+   "bits_per_weight": 8.230315296862637,
+   "rss_mb": 543.03515625,
+   "rouge1": 0.3363631036494257,
+   "rouge2": 0.19194788663284534,
+   "rougeL": 0.2703605617630111,
+   "rougeL_ci": [
+    0.23883785320641848,
+    0.30410542053629663
+   ],
+   "words": 48.583333333333336,
+   "repeated_3grams": 0.031969901325961746,
+   "agreement_with_f16_rougeL": 0.6767524049715219,
+   "identical_to_f16": 0.11666666666666667,
+   "generation_tokens_per_second": 40.624806592303386,
+   "prompt_tokens_per_second": 295.2008314878694,
+   "latency_p50_s": 4.190470897499836,
+   "paired_vs_f16": {
+    "difference": 0.0050563853641513706,
+    "ci95": [
+     -0.011440342603269649,
+     0.022831599419245167
+    ],
+    "n": 60
+   }
+  },
+  "Q5_K_M": {
+   "file_mb": 112.108192,
+   "bits_per_weight": 6.667401276146079,
+   "rss_mb": 480.3671875,
+   "rouge1": 0.3455356897179504,
+   "rouge2": 0.19181328077595758,
+   "rougeL": 0.27689591092349375,
+   "rougeL_ci": [
+    0.24403456897883166,
+    0.31146496340735824
+   ],
+   "words": 55.45,
+   "repeated_3grams": 0.04630337661154345,
+   "agreement_with_f16_rougeL": 0.45797914979780063,
+   "identical_to_f16": 0.0,
+   "generation_tokens_per_second": 51.82986609838839,
+   "prompt_tokens_per_second": 234.09723299446094,
+   "latency_p50_s": 5.181335987001148,
+   "paired_vs_f16": {
+    "difference": 0.011591734524634072,
+    "ci95": [
+     -0.00868984100939066,
+     0.031969909159400164
+    ],
+    "n": 60
+   }
+  },
+  "Q4_K_M": {
+   "file_mb": 105.458848,
+   "bits_per_weight": 6.271945387684919,
+   "rss_mb": 497.77734375,
+   "rouge1": 0.30529919098509645,
+   "rouge2": 0.16899030221669134,
+   "rougeL": 0.24588030263096344,
+   "rougeL_ci": [
+    0.21679121337583876,
+    0.2764108583346157
+   ],
+   "words": 44.5,
+   "repeated_3grams": 0.024938886056870467,
+   "agreement_with_f16_rougeL": 0.5088756221955673,
+   "identical_to_f16": 0.016666666666666666,
+   "generation_tokens_per_second": 63.28280658621216,
+   "prompt_tokens_per_second": 434.5121549055998,
+   "latency_p50_s": 2.8159999385006813,
+   "paired_vs_f16": {
+    "difference": -0.01942387376789626,
+    "ci95": [
+     -0.04324150964411811,
+     0.0034028522359405454
+    ],
+    "n": 60
+   }
+  },
+  "Q3_K_M": {
+   "file_mb": 93.514912,
+   "bits_per_weight": 5.561604664960508,
+   "rss_mb": 503.890625,
+   "rouge1": 0.3256444814046579,
+   "rouge2": 0.14336811898396185,
+   "rougeL": 0.23610731003064583,
+   "rougeL_ci": [
+    0.20948993014586334,
+    0.26471190133749417
+   ],
+   "words": 76.26666666666667,
+   "repeated_3grams": 0.07342275420461584,
+   "agreement_with_f16_rougeL": 0.3851814131558712,
+   "identical_to_f16": 0.0,
+   "generation_tokens_per_second": 62.42119417688896,
+   "prompt_tokens_per_second": 497.88676856973706,
+   "latency_p50_s": 2.787395674000436,
+   "paired_vs_f16": {
+    "difference": -0.029196866368213854,
+    "ci95": [
+     -0.04929508754744154,
+     -0.010190967134997548
+    ],
+    "n": 60
+   }
+  },
+  "Q2_K": {
+   "file_mb": 88.206496,
+   "bits_per_weight": 5.245897677082992,
+   "rss_mb": 512.90234375,
+   "rouge1": 0.3009207275043864,
+   "rouge2": 0.11566333645168905,
+   "rougeL": 0.2048375003398738,
+   "rougeL_ci": [
+    0.18518659300057502,
+    0.22619459597610378
+   ],
+   "words": 136.28333333333333,
+   "repeated_3grams": 0.2365732736783402,
+   "agreement_with_f16_rougeL": 0.2580910767025944,
+   "identical_to_f16": 0.0,
+   "generation_tokens_per_second": 55.56429068374933,
+   "prompt_tokens_per_second": 499.77005489299927,
+   "latency_p50_s": 5.214229712499218,
+   "paired_vs_f16": {
+    "difference": -0.06046667605898592,
+    "ci95": [
+     -0.08730865972885397,
+     -0.033927141605625495
+    ],
+    "n": 60
+   }
+  }
+ },
+ "note": "speed and memory are recorded only when a level is generated in this run (not when read from the cache)"
+}

@@ -1,0 +1,3192 @@
+{
+ "environment": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cpu_threads": 2,
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "date": "2026-12-24"
+ },
+ "workload": {
+  "input_tokens": 822.94,
+  "output_tokens": 71.52,
+  "source": "lora_r16 on the US test bills"
+ },
+ "api_prices_per_mtok": {
+  "claude-haiku-5-5": [
+   0.1,
+   0.5
+  ],
+  "claude-sonnet-5-6": [
+   2.0,
+   10.0
+  ],
+  "claude-opus-5-6": [
+   4.0,
+   20.0
+  ]
+ },
+ "api_prices_checked": "2026-12-24",
+ "utilisation": 0.5,
+ "machines": {
+  "measured": {
+   "throughput": "measured",
+   "price": "assumed",
+   "basis": "load test: 2 slots, 8 clients, 18 output tokens/s",
+   "requests_per_second": 0.2543848299614477,
+   "hourly_price": 0.08,
+   "machine_monthly": 58.4,
+   "capacity_requests_per_month": 334261.66656934225,
+   "cost_per_request_at_capacity": 0.00017471342316749018,
+   "apis": {
+    "claude-haiku-5-5": {
+     "cost_per_request": 0.000118054,
+     "crossover_requests_per_month": null,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 9610.022913868588,
+       "api": 1.1345016450738423,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 19220.045827737176,
+       "api": 2.2690032901476846,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 28830.06874160577,
+       "api": 3.4035049352215276,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 38440.09165547435,
+       "api": 4.538006580295369,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 48050.11456934294,
+       "api": 5.672508225369212,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 57660.13748321154,
+       "api": 6.807009870443055,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 67270.16039708012,
+       "api": 7.941511515516897,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 76880.1833109487,
+       "api": 9.076013160590739,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 86490.20622481729,
+       "api": 10.21051480566458,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 96100.22913868589,
+       "api": 11.345016450738424,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 105710.25205255447,
+       "api": 12.479518095812265,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 115320.27496642308,
+       "api": 13.61401974088611,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 124930.29788029166,
+       "api": 14.748521385959952,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 134540.32079416024,
+       "api": 15.883023031033794,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 144150.34370802884,
+       "api": 17.017524676107637,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 153760.3666218974,
+       "api": 18.152026321181477,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 163370.389535766,
+       "api": 19.28652796625532,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 172980.41244963458,
+       "api": 20.42102961132916,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 182590.43536350317,
+       "api": 21.555531256403004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 192200.45827737177,
+       "api": 22.690032901476847,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 201810.48119124037,
+       "api": 23.82453454655069,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 211420.50410510894,
+       "api": 24.95903619162453,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 221030.5270189775,
+       "api": 26.09353783669837,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 230640.54993284616,
+       "api": 27.22803948177222,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 240250.57284671473,
+       "api": 28.36254112684606,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 249860.59576058332,
+       "api": 29.497042771919904,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 259470.6186744519,
+       "api": 30.631544416993744,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 269080.6415883205,
+       "api": 31.766046062067588,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 278690.6645021891,
+       "api": 32.900547707141435,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 288300.6874160577,
+       "api": 34.035049352215275,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 297910.7103299262,
+       "api": 35.169550997289114,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 307520.7332437948,
+       "api": 36.304052642362954,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 317130.7561576634,
+       "api": 37.4385542874368,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 326740.779071532,
+       "api": 38.57305593251064,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 336350.8019854006,
+       "api": 39.70755757758449,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 345960.82489926915,
+       "api": 40.84205922265832,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 355570.84781313775,
+       "api": 41.97656086773217,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 365180.87072700635,
+       "api": 43.11106251280601,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 374790.89364087494,
+       "api": 44.245564157879855,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 384400.91655474354,
+       "api": 45.380065802953695,
+       "self_hosted": 116.8,
+       "machines": 2
+      }
+     ]
+    },
+    "claude-haiku-5-5 (batch)": {
+     "cost_per_request": 5.9027e-05,
+     "crossover_requests_per_month": null,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 9610.022913868588,
+       "api": 0.5672508225369212,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 19220.045827737176,
+       "api": 1.1345016450738423,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 28830.06874160577,
+       "api": 1.7017524676107638,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 38440.09165547435,
+       "api": 2.2690032901476846,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 48050.11456934294,
+       "api": 2.836254112684606,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 57660.13748321154,
+       "api": 3.4035049352215276,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 67270.16039708012,
+       "api": 3.9707557577584485,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 76880.1833109487,
+       "api": 4.538006580295369,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 86490.20622481729,
+       "api": 5.10525740283229,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 96100.22913868589,
+       "api": 5.672508225369212,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 105710.25205255447,
+       "api": 6.239759047906133,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 115320.27496642308,
+       "api": 6.807009870443055,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 124930.29788029166,
+       "api": 7.374260692979976,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 134540.32079416024,
+       "api": 7.941511515516897,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 144150.34370802884,
+       "api": 8.508762338053819,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 153760.3666218974,
+       "api": 9.076013160590739,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 163370.389535766,
+       "api": 9.64326398312766,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 172980.41244963458,
+       "api": 10.21051480566458,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 182590.43536350317,
+       "api": 10.777765628201502,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 192200.45827737177,
+       "api": 11.345016450738424,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 201810.48119124037,
+       "api": 11.912267273275345,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 211420.50410510894,
+       "api": 12.479518095812265,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 221030.5270189775,
+       "api": 13.046768918349185,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 230640.54993284616,
+       "api": 13.61401974088611,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 240250.57284671473,
+       "api": 14.18127056342303,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 249860.59576058332,
+       "api": 14.748521385959952,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 259470.6186744519,
+       "api": 15.315772208496872,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 269080.6415883205,
+       "api": 15.883023031033794,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 278690.6645021891,
+       "api": 16.450273853570717,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 288300.6874160577,
+       "api": 17.017524676107637,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 297910.7103299262,
+       "api": 17.584775498644557,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 307520.7332437948,
+       "api": 18.152026321181477,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 317130.7561576634,
+       "api": 18.7192771437184,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 326740.779071532,
+       "api": 19.28652796625532,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 336350.8019854006,
+       "api": 19.853778788792244,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 345960.82489926915,
+       "api": 20.42102961132916,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 355570.84781313775,
+       "api": 20.988280433866084,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 365180.87072700635,
+       "api": 21.555531256403004,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 374790.89364087494,
+       "api": 22.122782078939927,
+       "self_hosted": 116.8,
+       "machines": 2
+      },
+      {
+       "requests": 384400.91655474354,
+       "api": 22.690032901476847,
+       "self_hosted": 116.8,
+       "machines": 2
+      }
+     ]
+    },
+    "claude-sonnet-5-6": {
+     "cost_per_request": 0.0023610799999999998,
+     "crossover_requests_per_month": 24734.443559726908,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 1855.0832669795182,
+       "api": 4.38,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 3710.1665339590363,
+       "api": 8.76,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 5565.2498009385545,
+       "api": 13.14,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 7420.333067918073,
+       "api": 17.52,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 9275.41633489759,
+       "api": 21.900000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 11130.499601877109,
+       "api": 26.28,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 12985.582868856627,
+       "api": 30.660000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 14840.666135836145,
+       "api": 35.04,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 16695.74940281566,
+       "api": 39.42,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 18550.83266979518,
+       "api": 43.800000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 20405.915936774698,
+       "api": 48.18,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 22260.999203754218,
+       "api": 52.56,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 24116.082470733738,
+       "api": 56.94000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 25971.165737713254,
+       "api": 61.32000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 27826.24900469277,
+       "api": 65.7,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 29681.33227167229,
+       "api": 70.08,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 31536.41553865181,
+       "api": 74.46000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 33391.49880563132,
+       "api": 78.84,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 35246.58207261084,
+       "api": 83.22,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 37101.66533959036,
+       "api": 87.60000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 38956.748606569876,
+       "api": 91.97999999999999,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 40811.831873549396,
+       "api": 96.36,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 42666.915140528916,
+       "api": 100.74000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 44521.998407508436,
+       "api": 105.12,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 46377.081674487956,
+       "api": 109.50000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 48232.164941467476,
+       "api": 113.88000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 50087.248208446996,
+       "api": 118.26000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 51942.33147542651,
+       "api": 122.64000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 53797.41474240603,
+       "api": 127.02000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 55652.49800938554,
+       "api": 131.4,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 57507.58127636507,
+       "api": 135.78000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 59362.66454334458,
+       "api": 140.16,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 61217.747810324094,
+       "api": 144.54,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 63072.83107730362,
+       "api": 148.92000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 64927.914344283134,
+       "api": 153.3,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 66782.99761126265,
+       "api": 157.68,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 68638.08087824218,
+       "api": 162.06000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 70493.16414522169,
+       "api": 166.44,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 72348.2474122012,
+       "api": 170.82000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 74203.33067918073,
+       "api": 175.20000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      }
+     ]
+    },
+    "claude-sonnet-5-6 (batch)": {
+     "cost_per_request": 0.0011805399999999999,
+     "crossover_requests_per_month": 49468.887119453815,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 3710.1665339590363,
+       "api": 4.38,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 7420.333067918073,
+       "api": 8.76,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 11130.499601877109,
+       "api": 13.14,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 14840.666135836145,
+       "api": 17.52,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 18550.83266979518,
+       "api": 21.900000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 22260.999203754218,
+       "api": 26.28,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 25971.165737713254,
+       "api": 30.660000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 29681.33227167229,
+       "api": 35.04,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 33391.49880563132,
+       "api": 39.42,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 37101.66533959036,
+       "api": 43.800000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 40811.831873549396,
+       "api": 48.18,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 44521.998407508436,
+       "api": 52.56,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 48232.164941467476,
+       "api": 56.94000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 51942.33147542651,
+       "api": 61.32000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 55652.49800938554,
+       "api": 65.7,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 59362.66454334458,
+       "api": 70.08,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 63072.83107730362,
+       "api": 74.46000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 66782.99761126265,
+       "api": 78.84,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 70493.16414522169,
+       "api": 83.22,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 74203.33067918073,
+       "api": 87.60000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 77913.49721313975,
+       "api": 91.97999999999999,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 81623.66374709879,
+       "api": 96.36,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 85333.83028105783,
+       "api": 100.74000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 89043.99681501687,
+       "api": 105.12,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 92754.16334897591,
+       "api": 109.50000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 96464.32988293495,
+       "api": 113.88000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 100174.49641689399,
+       "api": 118.26000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 103884.66295085302,
+       "api": 122.64000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 107594.82948481206,
+       "api": 127.02000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 111304.99601877108,
+       "api": 131.4,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 115015.16255273014,
+       "api": 135.78000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 118725.32908668916,
+       "api": 140.16,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 122435.49562064819,
+       "api": 144.54,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 126145.66215460724,
+       "api": 148.92000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 129855.82868856627,
+       "api": 153.3,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 133565.9952225253,
+       "api": 157.68,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 137276.16175648436,
+       "api": 162.06000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 140986.32829044337,
+       "api": 166.44,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 144696.4948244024,
+       "api": 170.82000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 148406.66135836145,
+       "api": 175.20000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      }
+     ]
+    },
+    "claude-opus-5-6": {
+     "cost_per_request": 0.0047221599999999996,
+     "crossover_requests_per_month": 12367.221779863454,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 927.5416334897591,
+       "api": 4.38,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 1855.0832669795182,
+       "api": 8.76,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 2782.6249004692772,
+       "api": 13.14,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 3710.1665339590363,
+       "api": 17.52,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 4637.708167448795,
+       "api": 21.900000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 5565.2498009385545,
+       "api": 26.28,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 6492.791434428314,
+       "api": 30.660000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 7420.333067918073,
+       "api": 35.04,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 8347.87470140783,
+       "api": 39.42,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 9275.41633489759,
+       "api": 43.800000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 10202.957968387349,
+       "api": 48.18,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 11130.499601877109,
+       "api": 52.56,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 12058.041235366869,
+       "api": 56.94000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 12985.582868856627,
+       "api": 61.32000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 13913.124502346385,
+       "api": 65.7,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 14840.666135836145,
+       "api": 70.08,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 15768.207769325905,
+       "api": 74.46000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 16695.74940281566,
+       "api": 78.84,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 17623.29103630542,
+       "api": 83.22,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 18550.83266979518,
+       "api": 87.60000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 19478.374303284938,
+       "api": 91.97999999999999,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 20405.915936774698,
+       "api": 96.36,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 21333.457570264458,
+       "api": 100.74000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 22260.999203754218,
+       "api": 105.12,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 23188.540837243978,
+       "api": 109.50000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 24116.082470733738,
+       "api": 113.88000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 25043.624104223498,
+       "api": 118.26000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 25971.165737713254,
+       "api": 122.64000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 26898.707371203014,
+       "api": 127.02000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 27826.24900469277,
+       "api": 131.4,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 28753.790638182534,
+       "api": 135.78000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 29681.33227167229,
+       "api": 140.16,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 30608.873905162047,
+       "api": 144.54,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 31536.41553865181,
+       "api": 148.92000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 32463.957172141567,
+       "api": 153.3,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 33391.49880563132,
+       "api": 157.68,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 34319.04043912109,
+       "api": 162.06000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 35246.58207261084,
+       "api": 166.44,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 36174.1237061006,
+       "api": 170.82000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 37101.66533959036,
+       "api": 175.20000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      }
+     ]
+    },
+    "claude-opus-5-6 (batch)": {
+     "cost_per_request": 0.0023610799999999998,
+     "crossover_requests_per_month": 24734.443559726908,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 1855.0832669795182,
+       "api": 4.38,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 3710.1665339590363,
+       "api": 8.76,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 5565.2498009385545,
+       "api": 13.14,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 7420.333067918073,
+       "api": 17.52,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 9275.41633489759,
+       "api": 21.900000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 11130.499601877109,
+       "api": 26.28,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 12985.582868856627,
+       "api": 30.660000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 14840.666135836145,
+       "api": 35.04,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 16695.74940281566,
+       "api": 39.42,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 18550.83266979518,
+       "api": 43.800000000000004,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 20405.915936774698,
+       "api": 48.18,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 22260.999203754218,
+       "api": 52.56,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 24116.082470733738,
+       "api": 56.94000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 25971.165737713254,
+       "api": 61.32000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 27826.24900469277,
+       "api": 65.7,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 29681.33227167229,
+       "api": 70.08,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 31536.41553865181,
+       "api": 74.46000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 33391.49880563132,
+       "api": 78.84,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 35246.58207261084,
+       "api": 83.22,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 37101.66533959036,
+       "api": 87.60000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 38956.748606569876,
+       "api": 91.97999999999999,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 40811.831873549396,
+       "api": 96.36,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 42666.915140528916,
+       "api": 100.74000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 44521.998407508436,
+       "api": 105.12,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 46377.081674487956,
+       "api": 109.50000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 48232.164941467476,
+       "api": 113.88000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 50087.248208446996,
+       "api": 118.26000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 51942.33147542651,
+       "api": 122.64000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 53797.41474240603,
+       "api": 127.02000000000001,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 55652.49800938554,
+       "api": 131.4,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 57507.58127636507,
+       "api": 135.78000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 59362.66454334458,
+       "api": 140.16,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 61217.747810324094,
+       "api": 144.54,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 63072.83107730362,
+       "api": 148.92000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 64927.914344283134,
+       "api": 153.3,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 66782.99761126265,
+       "api": 157.68,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 68638.08087824218,
+       "api": 162.06000000000003,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 70493.16414522169,
+       "api": 166.44,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 72348.2474122012,
+       "api": 170.82000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      },
+      {
+       "requests": 74203.33067918073,
+       "api": 175.20000000000002,
+       "self_hosted": 58.4,
+       "machines": 1
+      }
+     ]
+    }
+   },
+   "sensitivity": {
+    "utilisation": {
+     "0.1": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "0.25": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "0.5": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "0.75": {
+      "claude-haiku-5-5": 494688.8711945381,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "1.0": {
+      "claude-haiku-5-5": 494688.8711945381,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     }
+    },
+    "throughput_scale": {
+     "0.25": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "0.5": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "1.0": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "2.0": {
+      "claude-haiku-5-5": 494688.8711945381,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     },
+     "4.0": {
+      "claude-haiku-5-5": 494688.8711945381,
+      "claude-sonnet-5-6": 24734.443559726908,
+      "claude-opus-5-6": 12367.221779863454
+     }
+    }
+   }
+  },
+  "gpu_assumed": {
+   "throughput": "assumed",
+   "price": "assumed (quoted rental rate)",
+   "basis": "placeholder until load-tested on your GPU",
+   "requests_per_second": 8.0,
+   "hourly_price": 1.0,
+   "machine_monthly": 730.0,
+   "capacity_requests_per_month": 10512000.0,
+   "cost_per_request_at_capacity": 6.944444444444444e-05,
+   "apis": {
+    "claude-haiku-5-5": {
+     "cost_per_request": 0.000118054,
+     "crossover_requests_per_month": 6183610.889931726,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 463770.81674487947,
+       "api": 54.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 927541.6334897589,
+       "api": 109.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1391312.4502346383,
+       "api": 164.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1855083.2669795179,
+       "api": 219.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 2318854.0837243972,
+       "api": 273.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 2782624.9004692766,
+       "api": 328.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 3246395.717214156,
+       "api": 383.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 3710166.5339590358,
+       "api": 438.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 4173937.350703915,
+       "api": 492.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 4637708.1674487945,
+       "api": 547.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 5101478.984193673,
+       "api": 602.2499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 5565249.800938553,
+       "api": 657.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6029020.617683433,
+       "api": 711.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6492791.434428312,
+       "api": 766.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6956562.251173193,
+       "api": 821.2500000000001,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 7420333.0679180715,
+       "api": 876.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 7884103.88466295,
+       "api": 930.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 8347874.70140783,
+       "api": 985.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 8811645.51815271,
+       "api": 1040.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 9275416.334897589,
+       "api": 1095.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 9739187.151642468,
+       "api": 1149.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 10202957.968387347,
+       "api": 1204.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 10666728.785132227,
+       "api": 1259.25,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 11130499.601877106,
+       "api": 1314.0,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 11594270.418621985,
+       "api": 1368.75,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 12058041.235366866,
+       "api": 1423.5,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 12521812.052111745,
+       "api": 1478.25,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 12985582.868856624,
+       "api": 1533.0,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 13449353.685601503,
+       "api": 1587.7499999999998,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 13913124.502346385,
+       "api": 1642.5000000000002,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 14376895.319091264,
+       "api": 1697.2500000000002,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 14840666.135836143,
+       "api": 1752.0,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 15304436.952581022,
+       "api": 1806.75,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 15768207.7693259,
+       "api": 1861.5,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 16231978.586070782,
+       "api": 1916.2500000000002,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 16695749.40281566,
+       "api": 1971.0,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 17159520.21956054,
+       "api": 2025.7500000000002,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 17623291.03630542,
+       "api": 2080.5,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 18087061.8530503,
+       "api": 2135.25,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 18550832.669795178,
+       "api": 2190.0,
+       "self_hosted": 1460.0,
+       "machines": 2
+      }
+     ]
+    },
+    "claude-haiku-5-5 (batch)": {
+     "cost_per_request": 5.9027e-05,
+     "crossover_requests_per_month": null,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 302219.99999999994,
+       "api": 17.83913994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 604439.9999999999,
+       "api": 35.67827988,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 906659.9999999998,
+       "api": 53.517419819999986,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1208879.9999999998,
+       "api": 71.35655976,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1511099.9999999998,
+       "api": 89.19569969999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1813319.9999999995,
+       "api": 107.03483963999997,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 2115539.9999999995,
+       "api": 124.87397957999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 2417759.9999999995,
+       "api": 142.71311952,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 2719979.9999999995,
+       "api": 160.55225946,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 3022199.9999999995,
+       "api": 178.39139939999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 3324419.9999999995,
+       "api": 196.23053933999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 3626639.999999999,
+       "api": 214.06967927999995,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 3928859.999999999,
+       "api": 231.90881921999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 4231079.999999999,
+       "api": 249.74795915999997,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 4533299.999999999,
+       "api": 267.58709909999993,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 4835519.999999999,
+       "api": 285.42623904,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 5137739.999999999,
+       "api": 303.26537898,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 5439959.999999999,
+       "api": 321.10451892,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 5742179.999999999,
+       "api": 338.94365885999997,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6044399.999999999,
+       "api": 356.78279879999997,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6346619.999999999,
+       "api": 374.62193873999996,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6648839.999999999,
+       "api": 392.46107867999996,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 6951059.999999998,
+       "api": 410.3002186199999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 7253279.999999998,
+       "api": 428.1393585599999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 7555499.999999998,
+       "api": 445.9784984999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 7857719.999999998,
+       "api": 463.8176384399999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 8159939.999999998,
+       "api": 481.65677837999993,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 8462159.999999998,
+       "api": 499.49591831999993,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 8764379.999999998,
+       "api": 517.3350582599999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 9066599.999999998,
+       "api": 535.1741981999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 9368819.999999998,
+       "api": 553.0133381399999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 9671039.999999998,
+       "api": 570.85247808,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 9973259.999999998,
+       "api": 588.69161802,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 10275479.999999998,
+       "api": 606.53075796,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 10577699.999999998,
+       "api": 624.3698979,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 10879919.999999998,
+       "api": 642.20903784,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 11182139.999999998,
+       "api": 660.04817778,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 11484359.999999998,
+       "api": 677.8873177199999,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 11786579.999999998,
+       "api": 695.7264576599999,
+       "self_hosted": 1460.0,
+       "machines": 2
+      },
+      {
+       "requests": 12088799.999999998,
+       "api": 713.5655975999999,
+       "self_hosted": 1460.0,
+       "machines": 2
+      }
+     ]
+    },
+    "claude-sonnet-5-6": {
+     "cost_per_request": 0.0023610799999999998,
+     "crossover_requests_per_month": 309180.5444965863,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 23188.540837243974,
+       "api": 54.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 46377.08167448795,
+       "api": 109.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 69565.62251173193,
+       "api": 164.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 92754.1633489759,
+       "api": 219.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 115942.70418621987,
+       "api": 273.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 139131.24502346385,
+       "api": 328.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 162319.7858607078,
+       "api": 383.24999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 185508.3266979518,
+       "api": 438.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 208696.86753519575,
+       "api": 492.74999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 231885.40837243974,
+       "api": 547.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 255073.94920968372,
+       "api": 602.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 278262.4900469277,
+       "api": 657.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 301451.03088417166,
+       "api": 711.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 324639.5717214156,
+       "api": 766.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 347828.1125586596,
+       "api": 821.2499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 371016.6533959036,
+       "api": 876.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 394205.19423314754,
+       "api": 930.7499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 417393.7350703915,
+       "api": 985.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 440582.2759076355,
+       "api": 1040.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 463770.81674487947,
+       "api": 1095.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 486959.3575821235,
+       "api": 1149.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 510147.89841936744,
+       "api": 1204.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 533336.4392566114,
+       "api": 1259.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 556524.9800938554,
+       "api": 1314.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 579713.5209310993,
+       "api": 1368.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 602902.0617683433,
+       "api": 1423.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 626090.6026055872,
+       "api": 1478.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 649279.1434428312,
+       "api": 1532.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 672467.6842800752,
+       "api": 1587.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 695656.2251173191,
+       "api": 1642.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 718844.7659545632,
+       "api": 1697.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 742033.3067918072,
+       "api": 1752.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 765221.8476290511,
+       "api": 1806.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 788410.3884662951,
+       "api": 1861.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 811598.9293035391,
+       "api": 1916.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 834787.470140783,
+       "api": 1970.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 857976.010978027,
+       "api": 2025.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 881164.551815271,
+       "api": 2080.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 904353.0926525149,
+       "api": 2135.2499999999995,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 927541.6334897589,
+       "api": 2190.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      }
+     ]
+    },
+    "claude-sonnet-5-6 (batch)": {
+     "cost_per_request": 0.0011805399999999999,
+     "crossover_requests_per_month": 618361.0889931726,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 46377.08167448795,
+       "api": 54.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 92754.1633489759,
+       "api": 109.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 139131.24502346385,
+       "api": 164.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 185508.3266979518,
+       "api": 219.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 231885.40837243974,
+       "api": 273.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 278262.4900469277,
+       "api": 328.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 324639.5717214156,
+       "api": 383.24999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 371016.6533959036,
+       "api": 438.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 417393.7350703915,
+       "api": 492.74999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 463770.81674487947,
+       "api": 547.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 510147.89841936744,
+       "api": 602.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 556524.9800938554,
+       "api": 657.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 602902.0617683433,
+       "api": 711.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 649279.1434428312,
+       "api": 766.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 695656.2251173191,
+       "api": 821.2499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 742033.3067918072,
+       "api": 876.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 788410.3884662951,
+       "api": 930.7499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 834787.470140783,
+       "api": 985.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 881164.551815271,
+       "api": 1040.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 927541.6334897589,
+       "api": 1095.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 973918.715164247,
+       "api": 1149.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1020295.7968387349,
+       "api": 1204.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1066672.8785132228,
+       "api": 1259.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1113049.9601877108,
+       "api": 1314.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1159427.0418621986,
+       "api": 1368.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1205804.1235366866,
+       "api": 1423.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1252181.2052111744,
+       "api": 1478.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1298558.2868856625,
+       "api": 1532.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1344935.3685601505,
+       "api": 1587.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1391312.4502346383,
+       "api": 1642.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1437689.5319091263,
+       "api": 1697.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1484066.6135836144,
+       "api": 1752.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1530443.6952581021,
+       "api": 1806.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1576820.7769325902,
+       "api": 1861.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1623197.8586070782,
+       "api": 1916.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1669574.940281566,
+       "api": 1970.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1715952.021956054,
+       "api": 2025.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1762329.103630542,
+       "api": 2080.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1808706.1853050299,
+       "api": 2135.2499999999995,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 1855083.2669795179,
+       "api": 2190.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      }
+     ]
+    },
+    "claude-opus-5-6": {
+     "cost_per_request": 0.0047221599999999996,
+     "crossover_requests_per_month": 154590.27224829316,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 11594.270418621987,
+       "api": 54.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 23188.540837243974,
+       "api": 109.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 34782.81125586596,
+       "api": 164.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 46377.08167448795,
+       "api": 219.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 57971.352093109934,
+       "api": 273.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 69565.62251173193,
+       "api": 328.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 81159.8929303539,
+       "api": 383.24999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 92754.1633489759,
+       "api": 438.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 104348.43376759787,
+       "api": 492.74999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 115942.70418621987,
+       "api": 547.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 127536.97460484186,
+       "api": 602.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 139131.24502346385,
+       "api": 657.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 150725.51544208583,
+       "api": 711.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 162319.7858607078,
+       "api": 766.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 173914.0562793298,
+       "api": 821.2499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 185508.3266979518,
+       "api": 876.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 197102.59711657377,
+       "api": 930.7499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 208696.86753519575,
+       "api": 985.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 220291.13795381776,
+       "api": 1040.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 231885.40837243974,
+       "api": 1095.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 243479.67879106174,
+       "api": 1149.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 255073.94920968372,
+       "api": 1204.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 266668.2196283057,
+       "api": 1259.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 278262.4900469277,
+       "api": 1314.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 289856.76046554965,
+       "api": 1368.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 301451.03088417166,
+       "api": 1423.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 313045.3013027936,
+       "api": 1478.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 324639.5717214156,
+       "api": 1532.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 336233.8421400376,
+       "api": 1587.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 347828.1125586596,
+       "api": 1642.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 359422.3829772816,
+       "api": 1697.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 371016.6533959036,
+       "api": 1752.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 382610.92381452554,
+       "api": 1806.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 394205.19423314754,
+       "api": 1861.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 405799.46465176955,
+       "api": 1916.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 417393.7350703915,
+       "api": 1970.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 428988.0054890135,
+       "api": 2025.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 440582.2759076355,
+       "api": 2080.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 452176.54632625746,
+       "api": 2135.2499999999995,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 463770.81674487947,
+       "api": 2190.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      }
+     ]
+    },
+    "claude-opus-5-6 (batch)": {
+     "cost_per_request": 0.0023610799999999998,
+     "crossover_requests_per_month": 309180.5444965863,
+     "curve": [
+      {
+       "requests": 0.0,
+       "api": 0.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 23188.540837243974,
+       "api": 54.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 46377.08167448795,
+       "api": 109.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 69565.62251173193,
+       "api": 164.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 92754.1633489759,
+       "api": 219.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 115942.70418621987,
+       "api": 273.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 139131.24502346385,
+       "api": 328.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 162319.7858607078,
+       "api": 383.24999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 185508.3266979518,
+       "api": 438.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 208696.86753519575,
+       "api": 492.74999999999994,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 231885.40837243974,
+       "api": 547.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 255073.94920968372,
+       "api": 602.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 278262.4900469277,
+       "api": 657.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 301451.03088417166,
+       "api": 711.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 324639.5717214156,
+       "api": 766.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 347828.1125586596,
+       "api": 821.2499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 371016.6533959036,
+       "api": 876.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 394205.19423314754,
+       "api": 930.7499999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 417393.7350703915,
+       "api": 985.4999999999999,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 440582.2759076355,
+       "api": 1040.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 463770.81674487947,
+       "api": 1095.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 486959.3575821235,
+       "api": 1149.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 510147.89841936744,
+       "api": 1204.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 533336.4392566114,
+       "api": 1259.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 556524.9800938554,
+       "api": 1314.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 579713.5209310993,
+       "api": 1368.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 602902.0617683433,
+       "api": 1423.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 626090.6026055872,
+       "api": 1478.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 649279.1434428312,
+       "api": 1532.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 672467.6842800752,
+       "api": 1587.75,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 695656.2251173191,
+       "api": 1642.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 718844.7659545632,
+       "api": 1697.2499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 742033.3067918072,
+       "api": 1752.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 765221.8476290511,
+       "api": 1806.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 788410.3884662951,
+       "api": 1861.4999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 811598.9293035391,
+       "api": 1916.25,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 834787.470140783,
+       "api": 1970.9999999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 857976.010978027,
+       "api": 2025.7499999999998,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 881164.551815271,
+       "api": 2080.5,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 904353.0926525149,
+       "api": 2135.2499999999995,
+       "self_hosted": 730.0,
+       "machines": 1
+      },
+      {
+       "requests": 927541.6334897589,
+       "api": 2190.0,
+       "self_hosted": 730.0,
+       "machines": 1
+      }
+     ]
+    }
+   },
+   "sensitivity": {
+    "utilisation": {
+     "0.1": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "0.25": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "0.5": {
+      "claude-haiku-5-5": 6183610.889931726,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "0.75": {
+      "claude-haiku-5-5": 6183610.889931726,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "1.0": {
+      "claude-haiku-5-5": 6183610.889931726,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     }
+    },
+    "throughput_scale": {
+     "0.25": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "0.5": {
+      "claude-haiku-5-5": null,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "1.0": {
+      "claude-haiku-5-5": 6183610.889931726,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "2.0": {
+      "claude-haiku-5-5": 6183610.889931726,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     },
+     "4.0": {
+      "claude-haiku-5-5": 6183610.889931726,
+      "claude-sonnet-5-6": 309180.5444965863,
+      "claude-opus-5-6": 154590.27224829316
+     }
+    }
+   }
+  }
+ }
+}
